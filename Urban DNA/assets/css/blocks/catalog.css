@@ -1,0 +1,184 @@
+/* ===== CATALOG AND PRODUCTS ===== */
+
+.category-list {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.category-list__btn {
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.8) 0%, rgba(200, 240, 230, 0.6) 100%);
+    border: 1px solid rgba(255, 255, 255, 0.8);
+    padding: 10px 14px;
+    border-radius: 8px;
+    font-size: 14px;
+    color: #1a5a8a;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+    text-align: left;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    text-shadow: 0 1px 1px rgba(255, 255, 255, 0.8);
+}
+
+.category-list__btn:hover {
+    background: linear-gradient(180deg, rgba(255, 255, 255, 1) 0%, rgba(220, 255, 240, 0.8) 100%);
+    box-shadow: 0 2px 5px rgba(45, 122, 106, 0.3);
+}
+
+.category-list__btn--active {
+    background: linear-gradient(180deg, #5ae8c8 0%, #2d9a8a 100%);
+    color: #fff;
+    border-color: #1d6a5a;
+    box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.2);
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
+}
+
+/* Products Grid */
+.products-panel__grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 15px;
+    padding: 10px 0;
+}
+
+/* Product Card */
+.product-card {
+    background: linear-gradient(135deg, rgba(230, 240, 250, 0.8) 0%, rgba(255, 255, 255, 0.6) 100%);
+    border: 1px solid rgba(255, 255, 255, 0.9);
+    border-radius: 12px;
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    transition: all 0.3s ease;
+    box-shadow: var(--shadow-vista);
+    position: relative;
+    overflow: hidden;
+}
+
+.product-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--glow-aqua);
+    background: rgba(255, 255, 255, 0.9);
+}
+
+.product-card--glow {
+    box-shadow: var(--glow-aqua);
+}
+
+.product-card--glow:hover {
+    box-shadow: 0 0 25px rgba(90, 200, 250, 1);
+}
+
+.product-card__img-container {
+    width: 100%;
+    height: 140px;
+    background: #f8fcfb;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    border: 1px solid rgba(136, 216, 176, 0.2);
+    font-size: 60px;
+}
+
+.product-card__img-container img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    transition: transform 0.3s;
+}
+
+.product-card:hover .product-card__img-container img {
+    transform: scale(1.1);
+}
+
+.product-card__title {
+    font-size: 12px;
+    color: #1a5a8a;
+    text-align: center;
+    margin: 4px 0;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+}
+
+.product-card__price {
+    font-size: 16px;
+    color: #e74c3c;
+    font-weight: bold;
+    text-shadow: 0 1px 1px rgba(0, 0, 0, 0.1);
+}
+
+.product-card__tag {
+    position: absolute;
+    top: 10px;
+    right: -25px;
+    background: linear-gradient(90deg, #ff6b6b, #ff8e8e);
+    color: white;
+    font-size: 9px;
+    padding: 4px 30px;
+    transform: rotate(45deg);
+    font-weight: bold;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.product-card__glow-indicator {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    background: linear-gradient(90deg, #2ecc71, #27ae60);
+    color: white;
+    font-size: 8px;
+    padding: 3px 6px;
+    border-radius: 10px;
+    font-weight: bold;
+    animation: pulseGlow 2s infinite;
+}
+
+@keyframes pulseGlow {
+    0% {
+        box-shadow: 0 0 0 0 rgba(46, 204, 113, 0.4);
+    }
+
+    70% {
+        box-shadow: 0 0 0 10px rgba(46, 204, 113, 0);
+    }
+
+    100% {
+        box-shadow: 0 0 0 0 rgba(46, 204, 113, 0);
+    }
+}
+
+.product-card__add-btn {
+    width: 100%;
+    padding: 8px;
+    background: linear-gradient(180deg, #5ac8fa 0%, #007aff 100%);
+    color: #fff;
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    font-size: 12px;
+}
+
+.product-card__add-btn:hover {
+    background: linear-gradient(180deg, #7ad8fa 0%, #208aff 100%);
+    box-shadow: var(--glow-aqua);
+}
+
+.product-card__add-btn:active {
+    box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.3);
+}

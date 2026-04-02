@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>★ URBAN D.N.A★</title>
+    <!-- CSS Modular -->
+    <link rel="stylesheet" href="assets/css/main.css">
+    <link rel="icon"
+        href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>💿</text></svg>">
+</head>
+
+<body>
+
+    <!-- Audio Principal -->
+    <audio id="audio-player" loop preload="auto" crossorigin="anonymous">
+        <source
+            src="https://res.cloudinary.com/dj0cbwsvk/video/upload/v1772237292/Chancho_en_piedra_-_Lophophora_nxyt6q.mp3"
+            type="audio/mpeg">
+    </audio>
+
+    <!--  Fondo Desktop Interactivo -->
+    <div class="desktop-bg">
+        <div class="desktop-bg__layer desktop-bg__layer--stars is-active"></div>
+        <div class="desktop-bg__layer desktop-bg__layer--particles"></div>
+        <div class="desktop-bg__layer desktop-bg__layer--glow" id="audio-glow"></div>
+        <div class="desktop-bg__layer desktop-bg__layer--time" id="time-overlay"></div>
+    </div>
+
+    <!-- � Carrito - Ventana Flotante encima de MSN -->
+    <div class="cart-window" id="cart-window">
+        <!-- Title Bar Estilo Vista -->
+        <div class="main-window__title-bar" onmousedown="startDrag(event, 'cart-window')">
+            <div class="main-window__icon">🛒</div>
+            <div class="main-window__title">Carrito</div>
+            <div class="main-window__controls">
+                <button class="main-window__btn main-window__btn--minimize"
+                    onclick="minimizeWindow('cart-window')">_</button>
+                <button class="main-window__btn main-window__btn--maximize"
+                    onclick="maximizeWindow('cart-window')">□</button>
+                <button class="main-window__btn main-window__btn--close" onclick="closeWindow('cart-window')">×</button>
+            </div>
+        </div>
+        <div class="msn-window__body">
+            <!-- replicamos estructura del panel de carrito -->
+            <div class="cart-panel__items" id="cart-window-items">
+                <p class="cart-panel__empty">Carrito vacío</p>
+            </div>
+            <div class="cart-panel__info">
+                <span>Items: <strong id="cart-window-count">0</strong></span>
+                <span>Subtotal: <strong id="cart-window-subtotal">$0</strong></span>
+                <span>Total: <strong id="cart-window-total">$0</strong></span>
+            </div>
+            <div class="cart-panel__discount-info" id="cart-window-discount" style="display: none;">
+                <span>Descuento: <strong id="cart-window-discount-amount">-$0</strong></span>
+            </div>
+            <div class="cart-panel__discounts">
+                <small>Descuentos: >$50.000 → 10% | >$100.000 → 20%</small>
+            </div>
+            <button class="cart-panel__checkout-btn" onclick="realizarPedidoWeb()">Comprar</button>
+        </div>
+        <!-- Handle de redimensión -->
+        <div class="resize-handle" onmousedown="startResizeFromHandle(event, 'cart-window')"></div>
+    </div>
+
+    <!-- 🎵 Winamp - Ventana Flotante -->
+
+    <div class="winamp-window" id="winamp-window">
+        <!-- PLAYER PANEL -->
+        <div class="winamp-player-section">
+            <!-- Title Bar Estilo Vista -->
+            <div class="main-window__title-bar" onmousedown="startDrag(event, 'winamp-window')">
+                <div class="main-window__icon">🎵</div>
+                <div class="main-window__title">URBAN D.N.A MUSIC</div>
+                <div class="main-window__controls">
+                    <button class="main-window__btn main-window__btn--minimize"
+                        onclick="minimizeWindow('winamp-window')">_</button>
+                    <button class="main-window__btn main-window__btn--maximize"
+                        onclick="maximizeWindow('winamp-window')">□</button>
+                    <button class="main-window__btn main-window__btn--close"
+                        onclick="closeWindow('winamp-window')">×</button>
+                </div>
+            </div>
+
+            <div class="winamp-player-body">
+                <!-- Top Row: Screen & Info -->
+                <div class="winamp-top-row">
+                    <div class="winamp-screen">
+                        <div class="winamp-screen-left"
+                            style="width: 100%; text-align: center; display: flex; justify-content: center; align-items: center;">
+                            <div class="winamp-time" id="winamp-time"
+                                style="text-align: center; margin: 0; padding: 0;">00:00</div>
+                        </div>
+                    </div>
+
+                    <div class="winamp-info">
+                        <div class="winamp-track-marquee">
+                            <marquee scrollamount="3" id="winamp-track-title">Cargando...</marquee>
+                        </div>
+                        <div class="winamp-stats">
+                            <span class="stat-box">128</span> kbps
+                            <span class="stat-box">48</span> kHz
+                            <span class="stat-mono">mono</span> <span class="stat-stereo active">stereo</span>
+                        </div>
+                        <div class="winamp-sliders-row">
+                            <input class="winamp-volume-slider" type="range" id="volume-slider" min="0" max="100"
+                                value="40" onchange="setVolume(this.value)" oninput="setVolume(this.value)">
+                            <input class="winamp-balance-slider" type="range" min="0" max="100" value="50">
+                            <button class="winamp-btn-toggle">⚡ EQ</button>
+                            <button class="winamp-btn-toggle">⚑ PL</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Middle Row: Seekbar -->
+                <div class="winamp-seek-row">
+                    <input type="range" class="winamp-seek-bar" id="seek-bar" min="0" max="100" value="0">
+                </div>
+
+                <!-- Bottom Row: Controls -->
+                <div class="winamp-controls-row">
+                    <div class="winamp-playback-controls">
+                        <button class="winamp-ctrl-btn" onclick="prevTrack()" title="Anterior">⏮</button>
+                        <button class="winamp-ctrl-btn" id="play-btn-float" onclick="toggleAudio()">▶</button>
+                        <button class="winamp-ctrl-btn" id="pause-btn-float" onclick="toggleAudio()"
+                            style="display: none;">❚❚</button>
+                        <button class="winamp-ctrl-btn" onclick="audioPlayer.pause()">⏹</button>
+                        <button class="winamp-ctrl-btn" onclick="nextTrack()" title="Siguiente">⏭</button>
+                        <button class="winamp-ctrl-btn winamp-ctrl-eject">⏏</button>
+                    </div>
+                    <div class="winamp-secondary-controls">
+                        <button class="winamp-btn-shuffle">⚡ SHUFFLE</button>
+                        <button class="winamp-btn-repeat">⤿</button>
+                        <div class="winamp-logo-bolt">⚡</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- PLAYLIST PANEL -->
+        <div class="winamp-playlist-section">
+            <div class="winamp-playlist-body">
+                <div class="winamp-playlist-box">
+                    <ul class="winamp-playlist-items" id="winamp-playlist-items">
+                        <!-- Filled by JS -->
+                    </ul>
+                </div>
+
+                <div class="winamp-playlist-footer">
+                    <div class="winamp-pl-btns-left">
+                        <button class="winamp-pl-btn">ADD</button>
+                        <button class="winamp-pl-btn">REM</button>
+                        <button class="winamp-pl-btn">SEL</button>
+                        <button class="winamp-pl-btn">MISC</button>
+                    </div>
+                    <div class="winamp-pl-time-display">
+                        <span id="playlist-total-time">0:00/27:45</span>
+                        <div class="winamp-pl-mini-controls">
+                            <span>⏮ ▶ ❚❚ ⏹ ⏭ ⏏</span>
+                            <span id="winamp-mini-time">00:00</span>
+                        </div>
+                    </div>
+                    <div class="winamp-pl-btns-right">
+                        <button class="winamp-pl-btn">LIST<br>OPTS</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Handle de redimensión -->
+        <div class="resize-handle" onmousedown="startResizeFromHandle(event, 'winamp-window')"></div>
+    </div>
+
+    <!-- 🟦 Menú Inicio Windows -->
+    <div class="start-menu" id="start-menu">
+        <div class="start-menu__header">
+            <div class="start-menu__avatar">
+                <img src="https://i.pinimg.com/736x/e7/85/28/e78528e8c86ff6fc4e6a8a688ae90607.jpg" alt="Avatar">
+            </div>
+            <div class="start-menu__user">THUU_GRUPHITOX_DOX5</div>
+        </div>
+        <div class="start-menu__content">
+            <div class="start-menu__column">
+                <a href="#" class="start-menu__item" data-section="inicio">
+                    <span class="start-menu__icon">🏠</span>
+                    <span>Inicio</span>
+                </a>
+                <a href="#" class="start-menu__item" data-section="tienda">
+                    <span class="start-menu__icon">🛍️</span>
+                    <span>Tienda</span>
+                </a>
+                <a href="#" class="start-menu__item" data-section="coleccion">
+                    <span class="start-menu__icon">👗</span>
+                    <span>Colección</span>
+                </a>
+                <a href="#" class="start-menu__item" data-section="contacto">
+                    <span class="start-menu__icon">📞</span>
+                    <span>Contacto</span>
+                </a>
+            </div>
+            <!-- Removed column with Música, Juegos, and Configuración -->
+
+        </div>
+        <div class="start-menu__footer">
+            <span>★ URBAN D.N.A</span>
+        </div>
+        <div class="start-menu__windows">
+            <div class="start-menu__windows-title">Ventanas</div>
+            <div class="start-menu__windows-list">
+                <button class="start-menu__window-btn start-menu__window-btn--active" id="btn-main-window"
+                    onclick="toggleWindowFromMenu('main-window')">
+                    <span>💿</span> URBAN D.N.A
+                </button>
+                <button class="start-menu__window-btn" id="btn-winamp-window"
+                    onclick="toggleWindowFromMenu('winamp-window')">
+                    <span>🎵</span> Winamp
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 📌 Barra de tareas estilo Windows -->
+    <div class="taskbar" id="taskbar">
+        <!-- Botón Menú Inicio -->
+        <button class="start-btn" id="start-button" onclick="toggleStartMenu()">
+            <img src="assets/img/Logo.png" alt="Start" class="start-btn__logo">
+        </button>
+
+        <div class="taskbar__windows" id="taskbar-windows">
+            <button class="taskbar__item taskbar__item--active" id="taskbar-main"
+                onclick="toggleWindowFromMenu('main-window')">
+                <span>💿</span> URBAN D.N.A
+            </button>
+            <button class="taskbar__item taskbar__item--active" id="taskbar-cart"
+                onclick="toggleWindowFromMenu('cart-window')">
+                <span>🛒</span> Carrito
+            </button>
+            <button class="taskbar__item taskbar__item--active" id="taskbar-winamp"
+                onclick="toggleWindowFromMenu('winamp-window')">
+                <span>🎵</span> Winamp
+            </button>
+            <marquee scrollamount="4" class="taskbar__marquee">★ 2007 - 2026 URBAN D.N.A Chile ★ Todos los derechos
+                reservados ★ No al copy paste ★ Made with 💖 in Chile ★</marquee>
+        </div>
+        <div class="taskbar__clock" id="taskbar-clock">00:00</div>
+    </div>
+
+    <!-- 🪟 Ventana Principal Estilo Windows Vista/98 Hybrid -->
+    <div class="main-window" id="main-window">
+
+        <!-- Title Bar Estilo Vista -->
+        <div class="main-window__title-bar" onmousedown="startDrag(event, 'main-window')">
+            <div class="main-window__icon">💿</div>
+            <div class="main-window__title">URBAN D.N.A</div>
+            <div class="main-window__controls">
+                <button class="main-window__btn main-window__btn--minimize"
+                    onclick="minimizeWindow('main-window')">_</button>
+                <button class="main-window__btn main-window__btn--maximize"
+                    onclick="maximizeWindow('main-window')">□</button>
+                <button class="main-window__btn main-window__btn--close" onclick="closeWindow('main-window')">×</button>
+            </div>
+        </div>
+
+        <!-- Navigation Bar -->
+        <nav class="navbar">
+            <div class="navbar__container">
+                <div class="navbar__brand"> URBAN D.N.A</div>
+                <ul class="navbar__menu">
+                    <li><a href="#" data-section="inicio" class="navbar__link navbar__link--active"> Inicio</a></li>
+                    <li><a href="#" data-section="tienda" class="navbar__link"> Tienda</a></li>
+                    <li><a href="#" data-section="coleccion" class="navbar__link"> Colección</a></li>
+                    <li><a href="#" data-section="contacto" class="navbar__link"> Contacto</a></li>
+                </ul>
+                <div class="navbar__search">
+                    <input type="text" class="navbar__search-input" id="search-input" placeholder="Buscar..."
+                        onkeyup="buscarProductos(this.value)">
+                </div>
+            </div>
+        </nav>
+
+        <!-- Contenido Principal -->
+        <div class="main-window__content">
+
+            <!-- Sidebar Izquierdo -->
+            <aside class="sidebar">
+
+                <!-- Usuario MSN -->
+                <div class="user-panel" id="user-panel">
+                    <button class="user-panel__toggle" onclick="toggleUserPanel()" title="Expandir/Colapsar">▼</button>
+                    <div class="user-panel__avatar">
+                        <img src="https://i.pinimg.com/736x/e7/85/28/e78528e8c86ff6fc4e6a8a688ae90607.jpg" alt="Avatar">
+                        <span class="user-panel__online-dot"></span>
+                    </div>
+                    <div class="user-panel__details">
+                        <div class="user-panel__name">THUU_GRUPHITOX_DOX5</div>
+                        <div class="user-panel__status">En línea</div>
+                    </div>
+                </div>
+
+                <!-- Sección de Categorías -->
+                <div class="panel">
+                    <div class="panel__header">Categorías</div>
+                    <div class="category-list">
+                        <button class="category-list__btn category-list__btn--active" onclick="filter('all')">🌍
+                            Todas</button>
+                        <button class="category-list__btn" onclick="filter('emo')">🖤 Emo</button>
+                        <button class="category-list__btn" onclick="filter('punk')">🎸 Punk</button>
+                        <button class="category-list__btn" onclick="filter('goth')">🦇 Goth</button>
+                        <button class="category-list__btn" onclick="filter('urban')">🛹 Urban</button>
+                        <button class="category-list__btn" onclick="filter('hiphop')">🎤 Hip Hop</button>
+                    </div>
+                </div>
+                <!-- MSN Integrado -->
+                <div class="panel">
+                    <div class="panel__header">💬 MSN - Mensajería</div>
+                    <div class="msn-panel">
+                        <div class="msn-window__body" style="height: 200px; overflow-y: auto;">
+                            <div class="msn-window__chat" id="chat-historial">
+                                <p class="msn-window__msg--system">★ ¡URBAN D.N.A! </p>
+                                <p class="msn-window__msg--system">ℹ Selecciona una categoría o agrega productos</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </aside>
+
+            <!-- Área Central -->
+            <main class="main-area">
+
+                <!-- Panel de Bienvenida -->
+                <div class="panel" id="welcome-panel">
+                    <div class="panel__header">
+                        <span>Bienvenido a URBAN D.N.A</span>
+                    </div>
+                    <div class="panel__body">
+                        <div>
+                            <h2>★ 2007 - 2026 ★</h2>
+                            <p>Tu tienda urbana favorita</p>
+                            <p>Explora las últimas tendencias emo, punk, goth y urban</p>
+                            <div style="margin-top:10px; display: flex; gap: 10px;">
+                                <button class="hero-btn" onclick="showSection('tienda')">Ver Tienda</button>
+                                <button class="hero-btn" onclick="showSection('coleccion')">Ver Colección</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Panel de Contacto -->
+                <div class="panel" id="contact-panel" style="display: none;">
+                    <div class="panel__header">
+                        <span>Contacto</span>
+                    </div>
+                    <div class="panel__body">
+                        <div>
+                            <p><strong>📞 Fono:</strong> +56 2 1234 5678</p>
+                            <p><strong>📧 Email:</strong> urbandna@gmail.com</p>
+                            <p><strong>📍 Dirección:</strong> Av. Principal 123, Santiago, Chile</p>
+                            <hr>
+                            <p><em>Horarios: Lun-Sáb 10:00-21:00</em></p>
+                        </div>
+                    </div>
+                </div>
+
+
+
+                <!-- Grid de Productos -->
+                <div class="panel" id="products-panel">
+                    <div class="panel__header">
+                        <span>Catálogo de Productos más buscados </span>
+                    </div>
+                    <div class="products-panel__grid" id="products-grid">
+                    </div>
+                </div>
+
+            </main>
+
+        </div>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <div class="footer__content">
+                <div class="footer__section">
+                    <h4> URBAN D.N.A</h4>
+                    <p>Tu tienda urbana </p>
+                    <p>⭐⭐⭐⭐⭐</p>
+                </div>
+                <div class="footer__section">
+                    <h4> Envíos</h4>
+                    <p>A todo Chile</p>
+                    <p>2-5 días hábiles</p>
+                </div>
+                <div class="footer__section">
+                    <h4> Métodos de Pago</h4>
+                    <p>Transferencia</p>
+                    <p>WebPay</p>
+                </div>
+                <div class="footer__section">
+                    <h4>Síguenos</h4>
+                    <p>Instagram: @urbandna</p>
+                    <p>Email: urbandna@gmail.com</p>
+                </div>
+            </div>
+        </footer>
+
+        <!-- Handle de redimensión -->
+        <div class="resize-handle" onmousedown="startResizeFromHandle(event, 'main-window')"></div>
+    </div>
+
+    <!-- 📌 Modal / Ventana de Alerta Personalizada -->
+    <div class="modal-overlay" id="modal-overlay">
+        <div class="modal-window">
+            <div class="modal-window__header">
+                <span class="modal-window__title" id="modal-title">Mensaje</span>
+                <button class="modal-window__close" onclick="closeModal()">×</button>
+            </div>
+            <div class="modal-window__body" id="modal-body">
+                <!-- Contenido dinámico -->
+            </div>
+            <div class="modal-window__footer">
+                <button class="modal-window__btn" onclick="closeModal()">Aceptar</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- JS Modular (Cargando secuencialmente) -->
+    <script src="assets/js/modules/data.js"></script>
+    <script src="assets/js/modules/modal.js"></script>
+    <script src="assets/js/modules/audio-player.js"></script>
+    <script src="assets/js/modules/audio-visualizer.js"></script>
+    <script src="assets/js/modules/window-manager.js"></script>
+    <script src="assets/js/modules/start-menu.js"></script>
+    <script src="assets/js/modules/cart.js"></script>
+    <script src="assets/js/modules/catalog.js"></script>
+    <script src="assets/js/main.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,100 @@
+/* ===== MSN WINDOW (Sidebar Panel) ===== */
+.msn-window__body {
+    padding: 10px;
+    background: rgba(255, 255, 255, 0.7);
+    flex: 1;
+    overflow-y: auto;
+}
+
+.msn-window__chat {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    font-size: 11px;
+}
+
+.msn-window__msg--system {
+    color: #888;
+    font-style: italic;
+    font-size: 10px;
+}
+
+.msn-window__msg--user {
+    color: #000;
+}
+
+/* ===== CART WINDOW ===== */
+.cart-window {
+    position: fixed;
+    width: calc(30% - 90px);
+    min-width: 200px;
+    min-height: 150px;
+    max-width: 100vw;
+    max-height: 80vh;
+    background: var(--glass-effect);
+    border: 1px solid rgba(255, 255, 255, 0.6);
+    border-radius: 12px;
+    box-shadow: var(--shadow-vista);
+    animation: none;
+    backdrop-filter: blur(10px);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    top: 60px;
+    left: calc(70% + 30px);
+    height: calc(50vh - 110px);
+    z-index: 110;
+}
+
+/* Delete MSN Handle styles */
+
+.cart-window .resize-handle {
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    width: 24px;
+    height: 24px;
+    cursor: se-resize;
+    background: linear-gradient(135deg, transparent 50%, rgba(136, 216, 176, 0.4) 50%);
+    border-radius: 0 0 12px 0;
+    display: flex;
+    align-items: flex-end;
+    justify-content: flex-end;
+    padding: 3px;
+    z-index: 10;
+}
+
+.cart-window .resize-handle::after {
+    content: "◢";
+    font-size: 14px;
+    color: rgba(255, 255, 255, 0.6);
+    line-height: 1;
+}
+
+@keyframes windowFloat {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-5px);
+    }
+}
+
+/* Title bar styles deleted since it's integrated */
+
+
+
+/* Responsiveness for smaller screens */
+@media (max-width: 768px) {
+    .cart-window {
+        width: calc(100% - 20px);
+        left: 10px;
+        top: calc(50vh + 10px);
+        height: min(200px, 20vh);
+        z-index: 110;
+    }
+
+}

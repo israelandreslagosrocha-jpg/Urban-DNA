@@ -1,0 +1,12 @@
+@import url('base/variables.css');
+@import url('base/reset.css');
+@import url('blocks/desktop.css');
+@import url('blocks/taskbar.css');
+@import url('blocks/start-menu.css');
+@import url('blocks/msn.css');
+@import url('blocks/winamp.css');
+@import url('blocks/main-window.css');
+@import url('blocks/catalog.css');
+@import url('blocks/cart.css');
+@import url('blocks/categories.css');
+@import url('blocks/modal.css');

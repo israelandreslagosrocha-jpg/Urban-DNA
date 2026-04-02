@@ -1,0 +1,22 @@
+/* ===== VARIABLES ===== */
+:root {
+    --win98-gray: #c0c0c0;
+    --win98-dark: #808080;
+    --win98-light: #dfdfdf;
+    --win98-white: #ffffff;
+    --win98-blue: #000080;
+    --vista-aero: #e8faf4;
+    --vista-blue: #a8e8d8;
+    --vista-cyan: #b4f0e8;
+    --vista-teal: #7ec8c8;
+    --vista-mint: #c8f0e8;
+    --pastel-aqua: #a8e6cf;
+    --pastel-cyan: #88d8b0;
+    --pastel-mint: #b8f0e0;
+    --pastel-blue: #a8e8d8;
+    --gradient-vista: linear-gradient(180deg, #f0fffa 0%, #d4f7ed 50%, #e8faf4 100%);
+    --gradient-aero: linear-gradient(135deg, rgba(255, 255, 255, 0.9) 0%, rgba(200, 250, 235, 0.8) 100%);
+    --glass-effect: rgba(255, 255, 255, 0.7);
+    --shadow-vista: 0 4px 15px rgba(0, 0, 0, 0.15), 0 1px 3px rgba(0, 0, 0, 0.1);
+    --glow-aqua: 0 0 15px rgba(136, 216, 176, 0.5);
+}

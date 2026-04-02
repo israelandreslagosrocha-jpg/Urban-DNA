@@ -1,0 +1,314 @@
+/* ===== CART ===== */
+.cart-panel__items {
+    max-height: 150px;
+    overflow-y: auto;
+    margin-bottom: 8px;
+    font-size: 14px;
+}
+
+.cart-panel__empty {
+    color: #888;
+    font-style: italic;
+    text-align: center;
+    padding: 10px;
+}
+
+.cart-panel__info {
+    display: flex;
+    justify-content: space-between;
+    padding: 8px 0;
+    border-top: 1px solid rgba(136, 216, 176, 0.5);
+    margin-top: 5px;
+    font-size: 16px;
+    color: #2d7a6a;
+    font-weight: bold;
+}
+
+.cart-panel__discounts {
+    text-align: center;
+    font-size: 14px;
+    color: #1a4d3e;
+    margin-bottom: 8px;
+    background: rgba(168, 232, 216, 0.4);
+    border: 1px dashed #3a9a7a;
+    border-radius: 4px;
+    padding: 6px;
+}
+
+.cart-panel__discounts small {
+    display: block;
+    font-weight: bold;
+}
+
+.cart-panel__discount-info {
+    text-align: center;
+    padding: 6px;
+    background: linear-gradient(180deg, #d4edda 0%, #c3e6cb 100%);
+    border: 1px solid #28a745;
+    border-radius: 4px;
+    margin-bottom: 5px;
+    font-size: 15px;
+    color: #155724;
+}
+
+.cart-panel__discount-info strong {
+    color: #28a745;
+    font-weight: bold;
+}
+
+.cart-panel__info strong {
+    color: #e74c3c;
+    font-size: 18px;
+}
+
+.cart-panel__checkout-btn {
+    width: 100%;
+    padding: 10px;
+    background: linear-gradient(180deg, #a8e8d8 0%, #5ab890 100%);
+    border: 1px solid #3a9a7a;
+    border-radius: 8px;
+    color: #1a4d3e;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.2s;
+    box-shadow: 0 2px 5px rgba(90, 184, 144, 0.3);
+    font-size: 14px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.cart-panel__checkout-btn:hover {
+    background: linear-gradient(180deg, #88d8b0 0%, #3a9a7a 100%);
+    color: #fff;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 10px rgba(90, 184, 144, 0.5);
+}
+
+/* Cart Item */
+.cart-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 4px 6px;
+    background: rgba(255, 255, 255, 0.5);
+    border-radius: 3px;
+    margin-bottom: 3px;
+    border: 1px solid rgba(136, 216, 176, 0.2);
+}
+
+.cart-item__info {
+    flex: 1;
+    overflow: hidden;
+}
+
+.cart-item__name {
+    color: #2d7a6a;
+    font-weight: bold;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 140px;
+    font-size: 14px;
+}
+
+.cart-item__qty {
+    display: flex;
+    align-items: center;
+    gap: 3px;
+    margin-top: 2px;
+}
+
+.cart-item__qty-btn {
+    background: #88d8b0;
+    border: none;
+    border-radius: 3px;
+    width: 22px;
+    height: 20px;
+    font-size: 15px;
+    cursor: pointer;
+    color: #fff;
+    font-weight: bold;
+}
+
+.cart-item__qty-btn:hover {
+    background: #5ab890;
+}
+
+.cart-item__qty-input {
+    width: 36px;
+    height: 20px;
+    border: 1px solid #a8e8d8;
+    border-radius: 2px;
+    text-align: center;
+    font-size: 14px;
+    color: #2d7a6a;
+    font-weight: bold;
+}
+
+.cart-item__price {
+    color: #666;
+    font-size: 14px;
+    margin-top: 2px;
+}
+
+.cart-item__actions {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    margin-left: 4px;
+}
+
+.cart-item__remove-btn {
+    background: #ff6b6b;
+    color: #fff;
+    border: none;
+    border-radius: 3px;
+    width: 20px;
+    height: 16px;
+    font-size: 13px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.cart-item__remove-btn:hover {
+    background: #e74c3c;
+}
+
+/* ===== WINAMP PANEL INTEGRADO ===== */
+.winamp-panel {
+    padding: 10px;
+    background: linear-gradient(180deg, #1a1a2e 0%, #16213e 100%);
+    border-radius: 4px;
+    color: #fff;
+}
+
+.winamp-panel__track {
+    font-size: 10px;
+    text-align: center;
+    color: #00ff88;
+    margin-bottom: 8px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    font-family: monospace;
+}
+
+.winamp-panel__eq {
+    display: flex;
+    justify-content: center;
+    gap: 3px;
+    margin-bottom: 8px;
+    height: 20px;
+}
+
+.winamp-panel__eq span {
+    width: 4px;
+    background: #00ff88;
+    border-radius: 2px;
+    animation: eq-bounce 0.5s ease-in-out infinite alternate;
+}
+
+.winamp-panel__eq span:nth-child(1) {
+    height: 8px;
+    animation-delay: 0s;
+}
+
+.winamp-panel__eq span:nth-child(2) {
+    height: 14px;
+    animation-delay: 0.1s;
+}
+
+.winamp-panel__eq span:nth-child(3) {
+    height: 12px;
+    animation-delay: 0.2s;
+}
+
+.winamp-panel__eq span:nth-child(4) {
+    height: 16px;
+    animation-delay: 0.15s;
+}
+
+.winamp-panel__eq span:nth-child(5) {
+    height: 10px;
+    animation-delay: 0.25s;
+}
+
+@keyframes eq-bounce {
+    0% {
+        transform: scaleY(0.5);
+    }
+
+    100% {
+        transform: scaleY(1);
+    }
+}
+
+.winamp-panel__controls {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    margin-bottom: 8px;
+}
+
+.winamp-panel__btn {
+    background: #333;
+    border: 1px solid #555;
+    border-radius: 4px;
+    color: #fff;
+    width: 28px;
+    height: 24px;
+    cursor: pointer;
+    font-size: 10px;
+    transition: all 0.2s;
+}
+
+.winamp-panel__btn:hover {
+    background: #00ff88;
+    color: #1a1a2e;
+}
+
+.winamp-panel__volume {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    justify-content: center;
+}
+
+.winamp-panel__vol-btn {
+    background: none;
+    border: none;
+    font-size: 12px;
+    cursor: pointer;
+    filter: grayscale(0);
+}
+
+.winamp-panel__vol-slider {
+    width: 80px;
+    height: 4px;
+    -webkit-appearance: none;
+    background: #333;
+    border-radius: 2px;
+    outline: none;
+}
+
+.winamp-panel__vol-slider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 10px;
+    height: 10px;
+    background: #00ff88;
+    border-radius: 50%;
+    cursor: pointer;
+}
+
+
+
+.winamp-panel__vol-slider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 10px;
+    height: 10px;
+    background: #00ff88;
+    border-radius: 50%;
+    cursor: pointer;
+}

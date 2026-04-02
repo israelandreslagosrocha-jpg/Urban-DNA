@@ -1,0 +1,13 @@
+/* ===== RESET & BASE TYPOGRAPHY ===== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Tahoma', 'Segoe UI', 'Verdana', sans-serif;
+    min-height: 100vh;
+    overflow: hidden;
+    background: #1a3a4a;
+}
